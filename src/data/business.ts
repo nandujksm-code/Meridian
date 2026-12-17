@@ -1,0 +1,212 @@
+import type { Access, Outlet } from './common.ts';
+import { slug } from './common.ts';
+
+export type BusinessType = 'financial' | 'general' | 'public' | 'wire' | 'specialist';
+
+export const TYPE_LABEL: Record<BusinessType, string> = {
+  financial: 'Financial press',
+  general: 'General news',
+  public: 'Public broadcaster',
+  wire: 'News agency',
+  specialist: 'Sector & specialist',
+};
+
+// Access labels are a best guess; paywalls change often.
+//   free = most stories readable without paying · limited = some free / free account / monthly limit
+//   subscription = most stories need a paid subscription
+
+type Row = [
+  name: string,
+  country: string,
+  lang: string,
+  access: Access,
+  type: BusinessType,
+  url: string,
+];
+
+const F: Access = 'free';
+const L: Access = 'limited';
+const S: Access = 'subscription';
+
+const ROWS: Row[] = [
+  // ---- North America: United States ----
+  ['The Wall Street Journal Business', 'US', 'en', S, 'financial', 'https://www.wsj.com/business'],
+  ['Bloomberg', 'US', 'en', L, 'financial', 'https://www.bloomberg.com/'],
+  ['CNBC', 'US', 'en', L, 'financial', 'https://www.cnbc.com/business/'],
+  ['Barron’s', 'US', 'en', S, 'financial', 'https://www.barrons.com/'],
+  ['Yahoo Finance', 'US', 'en', F, 'financial', 'https://finance.yahoo.com/'],
+  ['MarketWatch', 'US', 'en', L, 'financial', 'https://www.marketwatch.com/'],
+  ['Forbes Business', 'US', 'en', L, 'financial', 'https://www.forbes.com/business/'],
+  ['Fortune', 'US', 'en', L, 'financial', 'https://fortune.com/'],
+  ['Fast Company', 'US', 'en', L, 'specialist', 'https://www.fastcompany.com/'],
+  ['Inc.', 'US', 'en', L, 'specialist', 'https://www.inc.com/'],
+  ['Business Insider', 'US', 'en', L, 'general', 'https://www.businessinsider.com/'],
+  ['Axios Business', 'US', 'en', F, 'general', 'https://www.axios.com/business'],
+  ['Associated Press Business', 'US', 'en', F, 'wire', 'https://apnews.com/hub/business'],
+  ['NPR Business', 'US', 'en', F, 'public', 'https://www.npr.org/sections/business/'],
+  ['PBS NewsHour Economy', 'US', 'en', F, 'public', 'https://www.pbs.org/newshour/economy'],
+  ['The New York Times Business', 'US', 'en', S, 'general', 'https://www.nytimes.com/section/business'],
+  ['The Washington Post Business', 'US', 'en', S, 'general', 'https://www.washingtonpost.com/business/'],
+  ['USA Today Money', 'US', 'en', L, 'general', 'https://www.usatoday.com/money/'],
+  ['CBS News MoneyWatch', 'US', 'en', F, 'general', 'https://www.cbsnews.com/moneywatch/'],
+  ['NBC News Business', 'US', 'en', F, 'general', 'https://www.nbcnews.com/business'],
+  ['ABC News Business (US)', 'US', 'en', F, 'general', 'https://abcnews.go.com/Business'],
+  ['TechCrunch', 'US', 'en', F, 'specialist', 'https://techcrunch.com/'],
+  ['The Information', 'US', 'en', S, 'specialist', 'https://www.theinformation.com/'],
+  ['American Banker', 'US', 'en', L, 'specialist', 'https://www.americanbanker.com/'],
+  ['Investor’s Business Daily', 'US', 'en', L, 'financial', 'https://www.investors.com/'],
+  ['Morningstar', 'US', 'en', L, 'specialist', 'https://www.morningstar.com/news'],
+
+  // ---- North America: Canada ----
+  ['The Globe and Mail Business', 'CA', 'en', S, 'financial', 'https://www.theglobeandmail.com/business/'],
+  ['Financial Post', 'CA', 'en', L, 'financial', 'https://financialpost.com/'],
+  ['BNN Bloomberg', 'CA', 'en', F, 'financial', 'https://www.bnnbloomberg.ca/'],
+  ['CBC News Business', 'CA', 'en', F, 'public', 'https://www.cbc.ca/news/business'],
+  ['Radio-Canada Économie', 'CA', 'fr', F, 'public', 'https://ici.radio-canada.ca/economie'],
+  ['CTV News Business', 'CA', 'en', F, 'general', 'https://www.ctvnews.ca/business/'],
+  ['Global News Money', 'CA', 'en', F, 'general', 'https://globalnews.ca/money/'],
+  ['Les Affaires', 'CA', 'fr', L, 'financial', 'https://www.lesaffaires.com/'],
+
+  // ---- Latin America ----
+  ['El Economista (México)', 'MX', 'es', L, 'financial', 'https://www.eleconomista.com.mx/'],
+  ['El Financiero', 'MX', 'es', L, 'financial', 'https://www.elfinanciero.com.mx/'],
+  ['Expansión (México)', 'MX', 'es', L, 'financial', 'https://expansion.mx/'],
+  ['Valor Econômico', 'BR', 'pt', S, 'financial', 'https://valor.globo.com/'],
+  ['InfoMoney', 'BR', 'pt', F, 'financial', 'https://www.infomoney.com.br/'],
+  ['Folha de S.Paulo Mercado', 'BR', 'pt', L, 'general', 'https://www1.folha.uol.com.br/mercado/'],
+  ['Exame', 'BR', 'pt', L, 'financial', 'https://exame.com/'],
+  ['Ámbito', 'AR', 'es', F, 'financial', 'https://www.ambito.com/'],
+  ['El Cronista', 'AR', 'es', F, 'financial', 'https://www.cronista.com/'],
+  ['La Tercera Pulso', 'CL', 'es', L, 'financial', 'https://www.latercera.com/canal/pulso/'],
+  ['Portafolio', 'CO', 'es', L, 'financial', 'https://www.portafolio.co/'],
+  ['La República', 'CO', 'es', L, 'financial', 'https://www.larepublica.co/'],
+  ['Gestión', 'PE', 'es', L, 'financial', 'https://gestion.pe/'],
+
+  // ---- Europe ----
+  ['Financial Times', 'GB', 'en', S, 'financial', 'https://www.ft.com/'],
+  ['The Economist Business', 'GB', 'en', S, 'financial', 'https://www.economist.com/business'],
+  ['BBC News Business', 'GB', 'en', F, 'public', 'https://www.bbc.com/business'],
+  ['The Guardian Business', 'GB', 'en', F, 'general', 'https://www.theguardian.com/uk/business'],
+  ['The Telegraph Business', 'GB', 'en', S, 'general', 'https://www.telegraph.co.uk/business/'],
+  ['The Times Business', 'GB', 'en', S, 'general', 'https://www.thetimes.com/business'],
+  ['Sky News Business', 'GB', 'en', F, 'general', 'https://news.sky.com/money'],
+  ['City A.M.', 'GB', 'en', F, 'financial', 'https://www.cityam.com/'],
+  ['This is Money', 'GB', 'en', F, 'financial', 'https://www.thisismoney.co.uk/'],
+  ['Reuters Business', 'GB', 'en', F, 'wire', 'https://www.reuters.com/business/'],
+  ['RTÉ Business', 'IE', 'en', F, 'public', 'https://www.rte.ie/news/business/'],
+  ['The Irish Times Business', 'IE', 'en', L, 'general', 'https://www.irishtimes.com/business/'],
+  ['Handelsblatt', 'DE', 'de', L, 'financial', 'https://www.handelsblatt.com/'],
+  ['FAZ Wirtschaft', 'DE', 'de', S, 'financial', 'https://www.faz.net/aktuell/wirtschaft/'],
+  ['manager magazin', 'DE', 'de', L, 'financial', 'https://www.manager-magazin.de/'],
+  ['WirtschaftsWoche', 'DE', 'de', L, 'financial', 'https://www.wiwo.de/'],
+  ['Tagesschau Wirtschaft', 'DE', 'de', F, 'public', 'https://www.tagesschau.de/wirtschaft/'],
+  ['DW Business', 'DE', 'en', F, 'public', 'https://www.dw.com/en/business/s-1431'],
+  ['Süddeutsche Zeitung Wirtschaft', 'DE', 'de', L, 'general', 'https://www.sueddeutsche.de/wirtschaft'],
+  ['Les Echos', 'FR', 'fr', L, 'financial', 'https://www.lesechos.fr/'],
+  ['La Tribune', 'FR', 'fr', L, 'financial', 'https://www.latribune.fr/'],
+  ['Le Monde Économie', 'FR', 'fr', L, 'general', 'https://www.lemonde.fr/economie/'],
+  ['France 24 Business', 'FR', 'en', F, 'public', 'https://www.france24.com/en/business-tech/'],
+  ['franceinfo Économie', 'FR', 'fr', F, 'public', 'https://www.francetvinfo.fr/economie/'],
+  ['Expansión (España)', 'ES', 'es', L, 'financial', 'https://www.expansion.com/'],
+  ['Cinco Días', 'ES', 'es', L, 'financial', 'https://cincodias.elpais.com/'],
+  ['El País Economía', 'ES', 'es', L, 'general', 'https://elpais.com/economia/'],
+  ['El Economista (España)', 'ES', 'es', F, 'financial', 'https://www.eleconomista.es/'],
+  ['Il Sole 24 Ore', 'IT', 'it', L, 'financial', 'https://www.ilsole24ore.com/'],
+  ['Milano Finanza', 'IT', 'it', L, 'financial', 'https://www.milanofinanza.it/'],
+  ['Corriere della Sera Economia', 'IT', 'it', L, 'general', 'https://www.corriere.it/economia/'],
+  ['ANSA Economia', 'IT', 'it', F, 'wire', 'https://www.ansa.it/sito/notizie/economia/economia.shtml'],
+  ['Het Financieele Dagblad', 'NL', 'nl', S, 'financial', 'https://fd.nl/'],
+  ['NOS Economie', 'NL', 'nl', F, 'public', 'https://nos.nl/nieuws/economie'],
+  ['NZZ Wirtschaft', 'CH', 'de', L, 'financial', 'https://www.nzz.ch/wirtschaft'],
+  ['Finanz und Wirtschaft', 'CH', 'de', L, 'financial', 'https://www.fuw.ch/'],
+  ['swissinfo Business', 'CH', 'en', F, 'public', 'https://www.swissinfo.ch/eng/business/'],
+  ['Der Standard Wirtschaft', 'AT', 'de', L, 'general', 'https://www.derstandard.at/wirtschaft'],
+  ['Jornal de Negócios', 'PT', 'pt', L, 'financial', 'https://www.jornaldenegocios.pt/'],
+  ['Dagens industri', 'SE', 'sv', L, 'financial', 'https://www.di.se/'],
+  ['Dagens Næringsliv', 'NO', 'no', S, 'financial', 'https://www.dn.no/'],
+  ['Børsen', 'DK', 'da', S, 'financial', 'https://borsen.dk/'],
+  ['Kauppalehti', 'FI', 'fi', L, 'financial', 'https://www.kauppalehti.fi/'],
+  ['Puls Biznesu', 'PL', 'pl', L, 'financial', 'https://www.pb.pl/'],
+  ['Kathimerini Economy', 'GR', 'en', L, 'general', 'https://www.ekathimerini.com/economy/'],
+  ['Daily Sabah Economy', 'TR', 'en', F, 'general', 'https://www.dailysabah.com/business'],
+
+  // ---- Asia ----
+  ['Nikkei Asia', 'JP', 'en', L, 'financial', 'https://asia.nikkei.com/'],
+  ['The Japan Times Business', 'JP', 'en', L, 'general', 'https://www.japantimes.co.jp/business/'],
+  ['NHK World', 'JP', 'en', F, 'public', 'https://www3.nhk.or.jp/nhkworld/en/news/'],
+  ['Kyodo News', 'JP', 'en', F, 'wire', 'https://english.kyodonews.net/'],
+  ['South China Morning Post Business', 'HK', 'en', L, 'general', 'https://www.scmp.com/business'],
+  ['Caixin Global', 'CN', 'en', L, 'financial', 'https://www.caixinglobal.com/'],
+  ['Yicai Global', 'CN', 'en', F, 'financial', 'https://www.yicaiglobal.com/'],
+  ['China Daily Business', 'CN', 'en', F, 'general', 'https://www.chinadaily.com.cn/business'],
+  ['Focus Taiwan Business', 'TW', 'en', F, 'wire', 'https://focustaiwan.tw/business'],
+  ['Korea Economic Daily Global', 'KR', 'en', L, 'financial', 'https://www.kedglobal.com/'],
+  ['The Korea Herald Business', 'KR', 'en', F, 'general', 'https://www.koreaherald.com/business'],
+  ['Yonhap Economy', 'KR', 'en', F, 'wire', 'https://en.yna.co.kr/economy'],
+  ['The Economic Times', 'IN', 'en', L, 'financial', 'https://economictimes.indiatimes.com/'],
+  ['Mint', 'IN', 'en', L, 'financial', 'https://www.livemint.com/'],
+  ['Business Standard', 'IN', 'en', L, 'financial', 'https://www.business-standard.com/'],
+  ['The Hindu BusinessLine', 'IN', 'en', L, 'financial', 'https://www.thehindubusinessline.com/'],
+  ['Moneycontrol', 'IN', 'en', F, 'financial', 'https://www.moneycontrol.com/'],
+  ['The Financial Express', 'IN', 'en', F, 'financial', 'https://www.financialexpress.com/'],
+  ['Business Recorder', 'PK', 'en', F, 'financial', 'https://www.brecorder.com/'],
+  ['Dawn Business', 'PK', 'en', F, 'general', 'https://www.dawn.com/business'],
+  ['The Daily Star Business', 'BD', 'en', F, 'general', 'https://www.thedailystar.net/business'],
+  ['The Business Times', 'SG', 'en', L, 'financial', 'https://www.businesstimes.com.sg/'],
+  ['The Straits Times Business', 'SG', 'en', L, 'general', 'https://www.straitstimes.com/business'],
+  ['CNA Business', 'SG', 'en', F, 'public', 'https://www.channelnewsasia.com/business'],
+  ['The Edge Malaysia', 'MY', 'en', L, 'financial', 'https://theedgemalaysia.com/'],
+  ['The Star Business', 'MY', 'en', F, 'general', 'https://www.thestar.com.my/business'],
+  ['Bangkok Post Business', 'TH', 'en', L, 'general', 'https://www.bangkokpost.com/business'],
+  ['BusinessWorld', 'PH', 'en', L, 'financial', 'https://www.bworldonline.com/'],
+  ['Philstar Business', 'PH', 'en', F, 'general', 'https://www.philstar.com/business'],
+  ['The Jakarta Post Business', 'ID', 'en', L, 'general', 'https://www.thejakartapost.com/business'],
+  ['Bisnis Indonesia', 'ID', 'id', L, 'financial', 'https://www.bisnis.com/'],
+  ['VnExpress International Business', 'VN', 'en', F, 'general', 'https://e.vnexpress.net/news/business'],
+
+  // ---- Oceania ----
+  ['Australian Financial Review', 'AU', 'en', S, 'financial', 'https://www.afr.com/'],
+  ['ABC News Business (Australia)', 'AU', 'en', F, 'public', 'https://www.abc.net.au/news/business'],
+  ['The Sydney Morning Herald Business', 'AU', 'en', L, 'general', 'https://www.smh.com.au/business'],
+  ['The Australian Business', 'AU', 'en', S, 'general', 'https://www.theaustralian.com.au/business'],
+  ['Business News Australia', 'AU', 'en', F, 'specialist', 'https://www.businessnews.com.au/'],
+  ['NZ Herald Business', 'NZ', 'en', L, 'general', 'https://www.nzherald.co.nz/business/'],
+  ['RNZ Business', 'NZ', 'en', F, 'public', 'https://www.rnz.co.nz/news/business'],
+  ['interest.co.nz', 'NZ', 'en', F, 'financial', 'https://www.interest.co.nz/'],
+
+  // ---- Middle East ----
+  ['Al Jazeera Economy', 'QA', 'en', F, 'public', 'https://www.aljazeera.com/economy/'],
+  ['Gulf News Business', 'AE', 'en', L, 'general', 'https://gulfnews.com/business'],
+  ['The National Business', 'AE', 'en', L, 'general', 'https://www.thenationalnews.com/business/'],
+  ['Arab News Economy', 'SA', 'en', F, 'general', 'https://www.arabnews.com/business'],
+  ['Globes English', 'IL', 'en', L, 'financial', 'https://en.globes.co.il/en/'],
+  ['CTech by Calcalist', 'IL', 'en', L, 'specialist', 'https://www.calcalistech.com/ctechnews'],
+  ['The Times of Israel Tech', 'IL', 'en', F, 'specialist', 'https://www.timesofisrael.com/tech-israel/'],
+  ['The Jerusalem Post Business', 'IL', 'en', L, 'general', 'https://www.jpost.com/business-and-innovation'],
+
+  // ---- Africa ----
+  ['Business Day', 'ZA', 'en', L, 'financial', 'https://www.businessday.co.za/'],
+  ['Moneyweb', 'ZA', 'en', F, 'financial', 'https://www.moneyweb.co.za/'],
+  ['News24 Business', 'ZA', 'en', L, 'general', 'https://www.news24.com/business'],
+  ['Daily Maverick Business', 'ZA', 'en', F, 'general', 'https://www.dailymaverick.co.za/section/business-maverick/'],
+  ['BusinessDay Nigeria', 'NG', 'en', L, 'financial', 'https://businessday.ng/'],
+  ['Premium Times Business', 'NG', 'en', F, 'general', 'https://www.premiumtimesng.com/category/business'],
+  ['Nation Africa Business', 'KE', 'en', L, 'general', 'https://nation.africa/kenya/business'],
+  ['Business Daily Africa', 'KE', 'en', L, 'financial', 'https://www.businessdailyafrica.com/'],
+  ['Daily News Egypt Business', 'EG', 'en', F, 'general', 'https://www.dailynewsegypt.com/category/business/'],
+  ['The Africa Report', 'INT', 'en', L, 'specialist', 'https://www.theafricareport.com/'],
+
+  // ---- International ----
+  ['Reuters', 'INT', 'en', L, 'wire', 'https://www.reuters.com/'],
+  ['Quartz', 'INT', 'en', L, 'specialist', 'https://qz.com/'],
+];
+
+export const OUTLETS: Outlet[] = ROWS.map(([name, country, lang, access, type, url]) => ({
+  id: slug(name),
+  name,
+  country,
+  lang,
+  access,
+  type,
+  url,
+}));

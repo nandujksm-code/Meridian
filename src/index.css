@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Business (default): cool blue */
+  :root,
+  [data-tab='business'] {
+    --cream: #f7f8fa;
+    --cream-2: #eef1f5;
+    --ink: #14181f;
+    --ink-soft: #4b5563;
+    --ink-faint: #5f6b7a;
+    --hairline: #dde2ea;
+    --brand: #3b6fb6;
+    --brand-deep: #1d4a8a;
+    --brand-tint: #e4ecf7;
+    --pine: #2f6b4f;
+  }
+
+  /* Health: warm coral */
+  [data-tab='health'] {
+    --cream: #faf8f4;
+    --cream-2: #f5f2ea;
+    --ink: #1b1916;
+    --ink-soft: #5f574d;
+    --ink-faint: #736a60;
+    --hairline: #e6dfd3;
+    --brand: #e5604a;
+    --brand-deep: #b83f28;
+    --brand-tint: #fbe7e0;
+    --pine: #3e6b57;
+  }
+
+  /* Arts: gallery oxblood on paper */
+  [data-tab='arts'] {
+    --cream: #f9f7f3;
+    --cream-2: #f2eee7;
+    --ink: #1c1917;
+    --ink-soft: #57504a;
+    --ink-faint: #6f675f;
+    --hairline: #e7e0d8;
+    --brand: #a14d6c;
+    --brand-deep: #7a2848;
+    --brand-tint: #f4e4ea;
+    --pine: #3e6b57;
+  }
+
+  /* Books & Ideas: library green */
+  [data-tab='books'] {
+    --cream: #f7f8f5;
+    --cream-2: #eef1ec;
+    --ink: #161b18;
+    --ink-soft: #4d5650;
+    --ink-faint: #637068;
+    --hairline: #dde3dd;
+    --brand: #3f7a62;
+    --brand-deep: #245a45;
+    --brand-tint: #e0eee7;
+    --pine: #3e6b57;
+  }
+
+  /* Food & Travel: deep teal */
+  [data-tab='food-travel'] {
+    --cream: #f6f9f9;
+    --cream-2: #ecf2f3;
+    --ink: #141b1c;
+    --ink-soft: #4a5759;
+    --ink-faint: #5e6d70;
+    --hairline: #dae4e5;
+    --brand: #1b7f8a;
+    --brand-deep: #0d5e67;
+    --brand-tint: #dcf0f1;
+    --pine: #3e6b57;
+  }
+
+  /* Design & Living: brass on warm stone */
+  [data-tab='design'] {
+    --cream: #f8f7f4;
+    --cream-2: #f0eee8;
+    --ink: #1a1917;
+    --ink-soft: #55524c;
+    --ink-faint: #6c6860;
+    --hairline: #e4e0d7;
+    --brand: #a67c2e;
+    --brand-deep: #735414;
+    --brand-tint: #f3ecdb;
+    --pine: #3e6b57;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter Variable', -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-deep);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Fraunces Variable', 'Georgia', serif;
+  }
+  .font-mono-label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  .text-ink { color: var(--ink); }
+  .text-ink-soft { color: var(--ink-soft); }
+  .text-ink-faint { color: var(--ink-faint); }
+  .text-brand { color: var(--brand); }
+  .text-brand-deep { color: var(--brand-deep); }
+  .text-pine { color: var(--pine); }
+  .bg-cream { background-color: var(--cream); }
+  .bg-cream-2 { background-color: var(--cream-2); }
+  .bg-brand { background-color: var(--brand); }
+  .bg-brand-deep { background-color: var(--brand-deep); }
+  .bg-brand-tint { background-color: var(--brand-tint); }
+  .bg-ink { background-color: var(--ink); }
+  .border-hairline { border-color: var(--hairline); }
+  .border-brand-deep { border-color: var(--brand-deep); }
+  .border-ink { border-color: var(--ink); }
+}
+
+::selection {
+  background: var(--brand-tint);
+  color: var(--ink);
+}
