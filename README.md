@@ -13,6 +13,9 @@ node node_modules/vite/bin/vite.js          # http://localhost:3200
 node node_modules/vite/bin/vite.js build
 ```
 
+## Publish on GitHub Pages
+Push the repository to GitHub (on `main` or `master`), then go to **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` will build `dist/` and publish the site automatically.
+
 ## Data
 | Tab | File | Shape |
 |---|---|---|
